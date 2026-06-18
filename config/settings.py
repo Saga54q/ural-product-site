@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -95,3 +96,11 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+# Загружаем переменные окружения
+load_dotenv()
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Безопасность
+SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-8^5^4(b6uqw1a3l1v^s^b&!@#$%^&*()_+')
+DEBUG = os.environ.get('DEBUG', 'True') == 'True'
