@@ -1,0 +1,192 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}ООО «Урал-продукт» - Малоэтажное строительство и производство материалов{% endblock %}
+
+{% block content %}
+<!-- Главный баннер -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">ПРОФЕССИОНАЛИЗМ. ОТВЕТСТВЕННОСТЬ. ПРАКТИЧНОСТЬ.</h1>
+            <p class="hero-subtitle">СТРОИМ БУДУЩЕЕ ВМЕСТЕ С ВАМИ</p>
+            <p class="hero-text">Малоэтажное строительство • Производство материалов • Полный цикл работ</p>
+            <a href="#services" class="btn btn-primary">Узнать больше</a>
+        </div>
+    </div>
+</section>
+
+<!-- Преимущества -->
+<section class="advantages">
+    <div class="container">
+        <h2 class="section-title">Почему выбирают нас</h2>
+        <div class="advantages-grid">
+            <div class="advantage-item">
+                <div class="advantage-icon">🏗️</div>
+                <h3>Полный цикл строительства</h3>
+                <p>От проекта до ввода в эксплуатацию. Выполняем все виды работ — от благоустройства территории до отделки</p>
+            </div>
+            <div class="advantage-item">
+                <div class="advantage-icon">🧱</div>
+                <h3>Собственное производство</h3>
+                <p>Производим керамзитобетонные блоки, мягкий кирпич и гибкую доску. Контроль качества на всех этапах</p>
+            </div>
+            <div class="advantage-item">
+                <div class="advantage-icon">🔨</div>
+                <h3>Инновационные технологии</h3>
+                <p>Применяем современные строительные технологии и материалы для надежности и долговечности вашего дома</p>
+            </div>
+            <div class="advantage-item">
+                <div class="advantage-icon">🤝</div>
+                <h3>Индивидуальный подход</h3>
+                <p>Учитываем все пожелания клиента. Гибкие условия сотрудничества и доступные цены</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Услуги -->
+<section id="services" class="services">
+    <div class="container">
+        <h2 class="section-title">Наши услуги</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🏠</div>
+                <h3>Малоэтажное строительство</h3>
+                <p>Строительство домов и коттеджей до 3-х этажей с применением инновационных технологий и качественных материалов</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏭</div>
+                <h3>Производство материалов</h3>
+                <p>Изготовление керамзитобетонных блоков, мягкого кирпича для фасадной отделки, гибкой доски для интерьера</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+                <h3>Ремонтно-строительные работы</h3>
+                <p>Монтаж и демонтаж, общестроительные и отделочные работы любой сложности. Качественно и в срок</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🪟</div>
+                <h3>Бескаркасное остекление</h3>
+                <p>Современное остекление панорамных окон без дополнительных рамных конструкций для максимального света и стиля</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🌳</div>
+                <h3>Благоустройство территории</h3>
+                <p>Ландшафтный дизайн, озеленение, устройство дорожек и зон отдыха. Создаем комфортное пространство</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📋</div>
+                <h3>Отделочные работы</h3>
+                <p>Внутренняя и внешняя отделка. Используем экологичные материалы и современные технологии</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Каталог -->
+<section id="catalog" class="catalog">
+    <div class="container">
+        <h2 class="section-title">Наш каталог</h2>
+        <div class="catalog-grid">
+            {% for category in categories %}
+            <div class="category-card">
+                {% if category.image %}
+                <img src="{{ category.image.url }}" alt="{{ category.name }}">
+                {% endif %}
+                <h3>{{ category.name }}</h3>
+                <p>{{ category.description|truncatechars:100 }}</p>
+                <a href="{{ category.get_absolute_url }}" class="btn btn-outline">Смотреть товары</a>
+            </div>
+            {% empty %}
+            <p style="text-align: center; font-size: 18px; color: #666;">Категории пока не добавлены. Зайдите в админку, чтобы добавить.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- О компании -->
+<section id="about" class="about">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-text">
+                <h2 class="section-title">О компании</h2>
+                <p><strong>ООО «Урал-продукт»</strong> — молодая динамично развивающаяся компания в сфере малоэтажного строительства и производства строительных материалов.</p>
+
+                <p>Основанная в 2025 году, мы с первых дней работы взяли курс на качество, надежность и долгосрочное партнерство с клиентами. Наша команда — это профессионалы с многолетним опытом в строительной отрасли.</p>
+
+                <p>В настоящее время компания проходит этап масштабной реконструкции бизнес-процессов. Мы оптимизируем производство, внедряем современные технологии контроля качества и расширяем ассортимент продукции.</p>
+
+                <p><strong>Наша миссия:</strong> сделать качественное строительство доступным для каждого жителя Уральского региона.</p>
+
+                <p><strong>Мы предлагаем полный комплекс услуг:</strong></p>
+                <ul class="about-list">
+                    <li>✓ Малоэтажное строительство домов и коттеджей под ключ</li>
+                    <li>✓ Производство и продажа керамзитобетонных блоков</li>
+                    <li>✓ Производство мягкого кирпича для фасадной отделки</li>
+                    <li>✓ Производство гибкой доски для интерьера</li>
+                    <li>✓ Монтаж и демонтаж, общестроительные работы</li>
+                    <li>✓ Внутренние и наружные отделочные работы</li>
+                    <li>✓ Бескаркасное остекление панорамных окон</li>
+                    <li>✓ Благоустройство территорий и ландшафтный дизайн</li>
+                </ul>
+
+                <p style="margin-top: 20px; font-style: italic; color: #555;">Применяем инновационные строительные технологии и экологичные материалы. Индивидуальный подход к каждому проекту и гибкие условия сотрудничества.</p>
+            </div>
+            <div class="about-image" style="background: linear-gradient(135deg, #1a252f, #2c3e50);
+                                            min-height: 400px;
+                                            border-radius: 10px;
+                                            display: flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            color: white;
+                                            padding: 40px;
+                                            text-align: center;
+                                            box-shadow: 0 5px 30px rgba(0,0,0,0.15);
+                                            background-size: cover;
+                                            background-position: center;">
+                <div>
+                    <div style="font-size: 80px; margin-bottom: 20px;">🏗️</div>
+                    <div style="font-size: 28px; font-weight: 700; margin-bottom: 10px;">ООО «Урал-продукт»</div>
+                    <div style="font-size: 18px; opacity: 0.9; margin-bottom: 5px;">Малоэтажное строительство</div>
+                    <div style="font-size: 18px; opacity: 0.9;">Производство строительных материалов</div>
+                    <div style="margin-top: 20px; font-size: 14px; opacity: 0.7;">Год основания: 2025</div>
+                    <div style="font-size: 14px; opacity: 0.7;">г. Уфа</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Контакты -->
+<section id="contacts" class="contacts">
+    <div class="container">
+        <h2 class="section-title">Контакты</h2>
+        <div class="contacts-grid">
+            <div class="contact-info">
+                <p><strong>ООО «Урал-продукт»</strong></p>
+                <p>📍 <strong>Адрес:</strong> Республика Башкортостан, г. Уфа, Луговой пер., д. 31а</p>
+                <p>📞 <strong>Телефон:</strong> 8 919 613 51 22</p>
+                <p>✉️ <strong>Email:</strong> fahri52@mail.ru</p>
+                <p>🕐 <strong>Режим работы:</strong> Пн-Пт, 08:00 - 17:00</p>
+                <p>⏰ <strong>Суббота, Воскресенье:</strong> выходной</p>
+                <br>
+                <p><strong>Реквизиты:</strong></p>
+                <p>ОГРН: 1234567890123</p>
+                <p>ИНН: 1234567890</p>
+                <p>КПП: 123456789</p>
+            </div>
+            <div class="contact-map">
+                <iframe
+                    src="https://www.google.com/maps?q=54.705949,55.941075&z=17&output=embed"
+                    width="100%"
+                    height="400"
+                    style="border:0; border-radius:10px;"
+                    allowfullscreen=""
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

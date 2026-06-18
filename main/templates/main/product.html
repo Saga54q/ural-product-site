@@ -1,0 +1,35 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} - ООО «Урал-продукт»{% endblock %}
+
+{% block content %}
+<section class="product-detail">
+    <div class="container">
+        <div class="product-detail-grid">
+            <div class="product-image">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                <div class="no-image">Нет изображения</div>
+                {% endif %}
+            </div>
+            <div class="product-info">
+                <h1>{{ product.name }}</h1>
+                <p class="product-price">{{ product.price }} руб.</p>
+                <p class="product-status">
+                    {% if product.is_available %}
+                    ✅ В наличии
+                    {% else %}
+                    ❌ Нет в наличии
+                    {% endif %}
+                </p>
+                <p class="product-description">{{ product.description }}</p>
+                <a href="{% url 'main:category' slug=product.category.slug %}" class="btn btn-outline">
+                    ← Назад к категории
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

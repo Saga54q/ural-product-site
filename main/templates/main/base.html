@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ООО «Урал-продукт» - Малоэтажное строительство и производство материалов{% endblock %}</title>
+    <meta name="description" content="ООО «Урал-продукт» - малоэтажное строительство, производство строительных материалов">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="{% url 'main:home' %}">
+                        <span class="logo-title">Урал-продукт</span>
+                        <span class="logo-subtitle">ООО</span>
+                    </a>
+                </div>
+                <div class="header-contacts">
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <div>
+                            <span class="contact-text">8 919 613 51 22</span>
+                            <span class="contact-label">Пн-Пт, 08:00-17:00</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <span class="contact-text">fahri52@mail.ru</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Навигация -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="{% url 'main:home' %}#">Главная</a></li>
+                <li><a href="{% url 'main:home' %}#services">Услуги</a></li>
+                <li><a href="{% url 'main:home' %}#catalog">Каталог</a></li>
+                <li><a href="{% url 'main:home' %}#about">О компании</a></li>
+                <li><a href="{% url 'main:home' %}#contacts">Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ООО «Урал-продукт»</h3>
+                    <p>Малоэтажное строительство и производство строительных материалов</p>
+                    <p style="margin-top: 10px; font-size: 14px; opacity: 0.7;">ОГРН: 1250200036734</p>
+                    <p style="font-size: 14px; opacity: 0.7;">ИНН: 0274398866</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p>📞 8 919 613 51 22</p>
+                    <p>✉️ fahri52@mail.ru</p>
+                    <p>📍 Республика Башкортостан, г. Уфа, Луговой пер., д. 31а</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Режим работы</h4>
+                    <p>Пн-Пт: 08:00 - 17:00</p>
+                    <p>Сб-Вс: выходной</p>
+                    <p style="margin-top: 10px; font-size: 14px; opacity: 0.7;">© 2025 Все права защищены</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
